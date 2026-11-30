@@ -7,9 +7,10 @@
 <meta name="description" content="АльфаТэк. Проектирование, производство и монтаж фасадных и светопрозрачных конструкций.">
 <meta name="theme-color" content="#111a24">
 <title>АльфаТэк — фасадные решения и остекление</title>
-<link rel="stylesheet" href="style.css">
-<script src="catalog.js" defer></script>
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=portfolio">
+<script src="catalog.js?v=portfolio" defer></script>
+<script src="analytics.js" defer></script>
+<script src="app.js?v=portfolio" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -32,7 +33,6 @@
       <p class="hero-copy">Проектируем, производим и монтируем фасады, витражи и светопрозрачные конструкции для жилых и коммерческих зданий.</p>
       <div class="actions"><a class="button button-accent" href="#brief" data-event="brief_cta" data-value="hero">Запросить расчёт</a><a class="button button-outline" href="#projects">Смотреть объекты</a></div>
     </div>
-    <div class="shell hero-caption"><span>Архитектурная иллюстрация</span></div>
   </section>
   <div class="fact-band"><div class="shell facts">
     <div><strong>С 2006 года</strong><span>в фасадном строительстве</span></div>
@@ -61,16 +61,22 @@
 
   <section class="section projects" id="projects"><div class="shell">
     <div class="section-head" data-reveal><div><p class="eyebrow"><span></span> Портфолио</p><h2>Объекты «АльфаТэк»</h2></div><p>Жилые комплексы и клубные дома в Екатеринбурге и Казани.</p></div>
-    <div class="project-grid" id="project-grid"></div>
-    <div class="portfolio-note"><span>Также в портфолио — клубный дом «Ленина 8».</span><a href="http://www.alfa-tec.ru/objects">Все объекты на сайте компании</a></div>
+    <div class="project-grid" id="project-grid" tabindex="0" role="region" aria-label="Лента объектов"></div>
+    <div class="portfolio-note">
+      <a href="http://www.alfa-tec.ru/objects">Все объекты на сайте компании</a>
+      <div class="carousel-controls" aria-label="Перелистывание объектов">
+        <button class="button button-outline" id="projects-prev" type="button" aria-controls="project-grid" disabled>Назад</button>
+        <button class="button button-outline" id="projects-next" type="button" aria-controls="project-grid">Далее</button>
+      </div>
+    </div>
   </div></section>
 
   <section class="section shell" id="services">
     <div class="section-head" data-reveal><div><p class="eyebrow"><span></span> Услуги</p><h2>От чертежей до монтажа</h2></div><p>Запрос можно начать с архитектурной концепции, готового ТЗ или отдельного этапа работ.</p></div>
     <ol class="timeline" data-reveal>
-      <li><span>01</span><h3>Проектирование</h3><p>При необходимости выполняем геодезическую съёмку с обработкой в 3D. Подбираем систему и разрабатываем рабочие чертежи.</p></li>
-      <li><span>02</span><h3>Производство</h3><p>Изготавливаем конструкции по согласованной документации и готовим их к поставке.</p></li>
-      <li><span>03</span><h3>Монтаж</h3><p>Согласуем очередность работ и монтируем конструкции на объекте.</p></li>
+      <li><span>01</span><h3>Проектирование</h3><p>При необходимости выполняем геодезическую съёмку с обработкой в 3D. Подбираем систему и разрабатываем рабочие чертежи.</p><a href="detail.html?service=design">О проектировании</a></li>
+      <li><span>02</span><h3>Производство</h3><p>Изготавливаем конструкции по согласованной документации и готовим их к поставке.</p><a href="detail.html?service=production">О производстве</a></li>
+      <li><span>03</span><h3>Монтаж</h3><p>Согласуем очередность работ и монтируем конструкции на объекте.</p><a href="detail.html?service=installation">О монтаже</a></li>
     </ol>
     <div class="benefits" data-reveal>
       <div><p class="eyebrow">Для застройщика</p><h3>Один подрядчик на три этапа</h3><p>Проектирование, цех и монтаж согласуют узлы, комплектацию и порядок работ в рамках одного проекта.</p></div>
@@ -119,9 +125,5 @@
   <div><h2>Производственная площадка</h2><address>Екатеринбург, ул. Артинская, 17А</address><a href="https://yandex.ru/maps/?text=Екатеринбург%2C%20Артинская%2017А" data-event="contact_click" data-value="map">Открыть карту</a></div></div>
   <div class="footer-note"><span>Демонстрационная концепция сайта</span><a href="http://www.alfa-tec.ru/">Сайт компании</a><a href="https://ekaterinburg.hh.ru/employer/1008710">Профиль на hh.ru</a></div>
 </div></footer>
-<dialog id="detail-dialog" aria-labelledby="detail-title">
-  <form method="dialog" class="dialog-close"><button type="submit" class="button button-light">Закрыть</button></form>
-  <div id="detail-content"></div>
-</dialog>
 </body>
 </html>
