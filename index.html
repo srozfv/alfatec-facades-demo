@@ -7,10 +7,10 @@
 <meta name="description" content="АльфаТэк. Проектирование, производство и монтаж фасадных и светопрозрачных конструкций.">
 <meta name="theme-color" content="#111a24">
 <title>АльфаТэк — фасадные решения и остекление</title>
-<link rel="stylesheet" href="style.css?v=portfolio">
-<script src="catalog.js?v=portfolio" defer></script>
+<link rel="stylesheet" href="style.css?v=gallery">
+<script src="catalog.js?v=gallery" defer></script>
 <script src="analytics.js" defer></script>
-<script src="app.js?v=portfolio" defer></script>
+<script src="app.js?v=gallery" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -49,12 +49,12 @@
     <details class="materials" data-reveal>
       <summary>Сравнить материалы облицовки</summary>
       <p>Ориентиры для навесных фасадов. Итоговый материал и крепление определяют после проверки требований к объекту.</p>
-      <dl>
-        <div><dt>Керамогранит</dt><dd>Подходит для строгой раскладки с выраженными швами. Формат и массу плит учитывают при подборе креплений.</dd></div>
-        <div><dt>Фиброцемент</dt><dd>Позволяет сочетать разные оттенки и форматы панелей. В проекте прорабатывают стыки, края и способ крепления.</dd></div>
-        <div><dt>Металлические кассеты</dt><dd>Подходят для углов, откосов и акцентных элементов сложной формы. Важны сплав, покрытие и геометрия кассет.</dd></div>
-        <div><dt>Натуральный камень</dt><dd>Даёт естественную фактуру. Породу, толщину плит и крепление выбирают с учётом веса облицовки.</dd></div>
-      </dl>
+      <div class="material-grid">
+        <article><img src="assets/compare-porcelain.jpg" alt="Фасад с крупноформатными керамическими плитами Laminam" width="640" height="400" loading="lazy"><div><h3>Керамогранит</h3><p>Крупные плиты дают ровную поверхность с чётким ритмом швов. Формат, массу облицовки и тип креплений учитывают при разработке раскладки.</p><a href="https://www.edilportale.com/prodotti/laminam/facciata-ventilata/adesivo-fissaggio-a-scomparsa_369355.html">Пример Laminam</a></div></article>
+        <article><img src="assets/clever-fibre.jpg" alt="Фиброцементная облицовка жилого комплекса Clever Park" width="640" height="400" loading="lazy"><div><h3>Фиброцемент</h3><p>Панели позволяют сочетать оттенки и форматы. При подборе системы уточняют, как обработать кромки, оформить стыки и скрыть или подчеркнуть крепления.</p><a href="https://fasady.pro/arhitektory-objects/fibrocementnye-fasady-zhk-klever-park">Пример Clever Park</a></div></article>
+        <article><img src="assets/compare-metal.jpg" alt="Угол здания с красными металлическими фасадными кассетами" width="640" height="400" loading="lazy"><div><h3>Металлические кассеты</h3><p>Гнутые кассеты подходят для углов, откосов и акцентов сложной формы. В проекте согласовывают сплав, покрытие, геометрию и стыки элементов.</p><a href="https://www.laukien.de/produkte/fassade/kassette">Пример Laukien</a></div></article>
+        <article><img src="assets/compare-stone.jpg" alt="Деталь навесной облицовки натуральным камнем" width="640" height="400" loading="lazy"><div><h3>Натуральный камень</h3><p>Природный рисунок меняется от плиты к плите. Породу, толщину, обработку поверхности и крепления выбирают с учётом веса и условий эксплуатации.</p><a href="https://www.swiss-arc.ch/de/fachwissen-szene-artikel/wissen/naturstein-hinterlueftete-fassaden/43345991">Пример на Swiss Arc</a></div></article>
+      </div>
     </details>
     <noscript><p>Светопрозрачные и вентилируемые фасады, входные группы, перегородки, противопожарное остекление и зенитные фонари. <a href="#contacts">Связаться с компанией</a>.</p></noscript>
   </section>
@@ -62,21 +62,14 @@
   <section class="section projects" id="projects"><div class="shell">
     <div class="section-head" data-reveal><div><p class="eyebrow"><span></span> Портфолио</p><h2>Объекты «АльфаТэк»</h2></div><p>Жилые комплексы и клубные дома в Екатеринбурге и Казани.</p></div>
     <div class="project-grid" id="project-grid" tabindex="0" role="region" aria-label="Лента объектов"></div>
-    <div class="portfolio-note">
-      <a href="http://www.alfa-tec.ru/objects">Все объекты на сайте компании</a>
-      <div class="carousel-controls" aria-label="Перелистывание объектов">
-        <button class="button button-outline" id="projects-prev" type="button" aria-controls="project-grid" disabled>Назад</button>
-        <button class="button button-outline" id="projects-next" type="button" aria-controls="project-grid">Далее</button>
-      </div>
-    </div>
   </div></section>
 
   <section class="section shell" id="services">
     <div class="section-head" data-reveal><div><p class="eyebrow"><span></span> Услуги</p><h2>От чертежей до монтажа</h2></div><p>Запрос можно начать с архитектурной концепции, готового ТЗ или отдельного этапа работ.</p></div>
     <ol class="timeline" data-reveal>
-      <li><span>01</span><h3>Проектирование</h3><p>При необходимости выполняем геодезическую съёмку с обработкой в 3D. Подбираем систему и разрабатываем рабочие чертежи.</p><a href="detail.html?service=design">О проектировании</a></li>
-      <li><span>02</span><h3>Производство</h3><p>Изготавливаем конструкции по согласованной документации и готовим их к поставке.</p><a href="detail.html?service=production">О производстве</a></li>
-      <li><span>03</span><h3>Монтаж</h3><p>Согласуем очередность работ и монтируем конструкции на объекте.</p><a href="detail.html?service=installation">О монтаже</a></li>
+      <li><span>01</span><h3>Проектирование</h3><p>При необходимости выполняем геодезическую съёмку с обработкой в 3D. Подбираем систему и разрабатываем рабочие чертежи.</p><a class="button button-light service-link" href="detail.html?service=design">О проектировании <span aria-hidden="true">↗</span></a></li>
+      <li><span>02</span><h3>Производство</h3><p>Изготавливаем конструкции по согласованной документации и готовим их к поставке.</p><a class="button button-light service-link" href="detail.html?service=production">О производстве <span aria-hidden="true">↗</span></a></li>
+      <li><span>03</span><h3>Монтаж</h3><p>Согласуем очередность работ и монтируем конструкции на объекте.</p><a class="button button-light service-link" href="detail.html?service=installation">О монтаже <span aria-hidden="true">↗</span></a></li>
     </ol>
     <div class="benefits" data-reveal>
       <div><p class="eyebrow">Для застройщика</p><h3>Один подрядчик на три этапа</h3><p>Проектирование, цех и монтаж согласуют узлы, комплектацию и порядок работ в рамках одного проекта.</p></div>

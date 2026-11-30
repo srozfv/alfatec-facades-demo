@@ -17,9 +17,11 @@ if (item) {
   back.textContent = group.back;
   document.title = item.title + ' — АльфаТэк';
 
-  const photos = isProject ? [
+  const context = detailContext[item.id];
+  const photos = isProject || isSolution ? [
     {image:item.image, alt:item.alt, source:item.source, credit:item.credit},
-    ...item.gallery.map(photo => ({source:item.source, credit:item.credit, ...photo}))
+    ...(item.gallery || []).map(photo => ({source:item.source, credit:item.credit, ...photo})),
+    ...context.photos
   ] : [];
   const sections = (isSolution ? item.advantages : item.highlights).map(line => `<li>${line}</li>`).join('');
   const details = isSolution
@@ -34,17 +36,18 @@ if (item) {
         <p class="eyebrow">${item.category}</p><h1>${item.title}</h1>
         <p>${item.description}</p>
         <div class="actions"><a class="button button-accent" id="detail-quote" href="${quote}">Запросить расчёт</a>
-        ${isProject ? '<a class="button button-outline" href="#gallery">Смотреть фотографии</a>' : ''}</div>
+        ${photos.length ? '<a class="button button-outline" href="#gallery">Смотреть фотографии</a>' : ''}</div>
       </div>
       <figure><img src="assets/${item.image}" alt="${item.alt}" fetchpriority="high"><figcaption>${isProject || isSolution ? `<a href="${item.source}">${item.credit}</a>` : 'Пример фасадного решения'}</figcaption></figure>
     </div></section>
     <section class="section shell detail-copy">
       <div><p class="eyebrow">${isSolution ? 'Решение' : isProject ? 'Архитектура' : 'Этапы работы'}</p><h2>${isSolution ? 'Применение' : isProject ? 'Особенности фасада' : 'Что входит в услугу'}</h2>
       ${isSolution ? `<p>${item.use}</p>` : ''}<ul>${sections}</ul>
+      <div class="detail-context"><h3>${context.title}</h3>${context.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}</div>
       ${group.key === 'service' ? `<a href="${item.source}">${item.credit}</a>` : ''}</div>
       <aside class="detail-note">${details}</aside>
     </section>
-    ${photos.length ? `<section class="section shell detail-gallery" id="gallery"><h2>Фотографии объекта</h2><div class="detail-gallery-grid">${photos.map(photo => `
+    ${photos.length ? `<section class="section shell detail-gallery" id="gallery"><h2>${isProject ? 'Фотографии объекта' : 'Примеры применения'}</h2><div class="detail-gallery-grid">${photos.map(photo => `
       <figure><a href="assets/${photo.image}" target="_blank" rel="noopener" aria-label="Открыть крупнее: ${photo.alt}"><img src="assets/${photo.image}" alt="${photo.alt}" loading="lazy"></a>
       <figcaption><a href="${photo.source}">${photo.credit}</a></figcaption></figure>`).join('')}</div></section>` : ''}
     `;

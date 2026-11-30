@@ -36,26 +36,6 @@ if (requestedProject || requestedService) {
     : 'Интересует услуга: ' + requestedService.title;
 }
 
-const previousProject = document.querySelector('#projects-prev');
-const nextProject = document.querySelector('#projects-next');
-function updateProjectControls() {
-  previousProject.disabled = projectGrid.scrollLeft <= 1;
-  nextProject.disabled = projectGrid.scrollLeft + projectGrid.clientWidth >= projectGrid.scrollWidth - 1;
-}
-function stepProjects(direction) {
-  const [first, second] = projectGrid.children;
-  const step = second.offsetLeft - first.offsetLeft;
-  projectGrid.scrollBy({
-    left: direction * step,
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-  });
-}
-previousProject.addEventListener('click', () => stepProjects(-1));
-nextProject.addEventListener('click', () => stepProjects(1));
-projectGrid.addEventListener('scroll', updateProjectControls, {passive: true});
-window.addEventListener('resize', updateProjectControls);
-updateProjectControls();
-
 document.addEventListener('click', (event) => {
   const target = event.target.closest('button, a');
   if (!target) return;
