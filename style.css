@@ -35,8 +35,27 @@ h3 {font-size:clamp(1.45rem,2.4vw,2.05rem);margin-bottom:.55rem}
 .header {position:sticky;top:0;z-index:5;background:var(--night);color:var(--white);border-bottom:1px solid #344250}
 .header-inner {min-height:4.7rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
 .brand {display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap;text-decoration:none;font-size:1.6rem;letter-spacing:-.05em;font-weight:750}
-.brand span span {color:var(--accent)}
-.brand-icon {display:inline-block;width:1.75rem;height:1.7rem;background:var(--accent);clip-path:polygon(0 100%,42% 0,58% 0,100% 100%,74% 100%,62% 69%,38% 69%,26% 100%);flex:none}
+.brand > span:last-child {color:#2aa6c9}
+.brand > span:last-child > span {color:#ef5019}
+.brand-icon {
+  position:relative;
+  display:inline-block;
+  flex:none;
+  width:2.36rem;
+  height:1.78rem;
+}
+.brand-icon::before {
+  content:"";
+  position:absolute;
+  inset:0 auto auto .98rem;
+  width:.4rem;
+  height:.54rem;
+  background:#2aa6c9;
+  box-shadow:
+    -.49rem .62rem #ef5019, 0 .62rem #ef5019, .49rem .62rem #ef5019,
+    -.98rem 1.24rem #2aa6c9, -.49rem 1.24rem #2aa6c9, 0 1.24rem #ef5019,
+    .49rem 1.24rem #2aa6c9, .98rem 1.24rem #2aa6c9;
+}
 .header nav {display:flex;gap:clamp(.65rem,2.1vw,2.2rem);align-items:center}
 .header nav a {text-decoration:none;font-size:.94rem;color:#dfe6ec;padding-block:.55rem}
 .header nav a:hover {color:var(--accent)}
